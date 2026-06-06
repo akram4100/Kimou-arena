@@ -1,0 +1,1045 @@
+/* src/styles/Statistics.css */
+
+.statistics-root {
+  --gold: #f5c518;
+  --gold-dark: #c9960c;
+  --gold-glow: rgba(245, 197, 24, 0.15);
+  --dark-bg: #0a0c14;
+  --card-bg: rgba(15, 20, 35, 0.95);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(245, 197, 24, 0.25);
+  --text: #ffffff;
+  --text-muted: #8a8faa;
+  --error: #e14444;
+  --success: #2ecc71;
+  --warning: #f39c12;
+}
+
+/* ==================== إخفاء السكرول ==================== */
+.stats-root * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.stats-root *::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================== الحاوية الرئيسية ==================== */
+.stats-root {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.stats-overlay {
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75));
+  backdrop-filter: blur(4px);
+  display: flex;
+  position: relative;
+}
+
+/* ==================== الهيدر العلوي ==================== */
+.stats-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(10, 12, 20, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  font-size: 28px;
+}
+
+.brand-text {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.navbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==================== المحتوى الرئيسي ==================== */
+.stats-main {
+  flex: 1;
+  margin-right: 280px;
+  min-height: 100vh;
+  padding-top: 70px;
+}
+
+.stats-header-section {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-header-section h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.stats-header-section p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==================== أزرار الفترة الزمنية ==================== */
+.period-buttons {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.period-btn {
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 30px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.period-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.period-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #000;
+}
+
+/* ==================== بطاقات الإحصائيات الرئيسية ==================== */
+.main-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 24px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==================== إحصائيات متقدمة ==================== */
+.advanced-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 24px 24px;
+}
+
+.stat-card-large {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card-large h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.winrate-circle {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.winrate-circle svg {
+  width: 120px;
+  height: 120px;
+}
+
+.points-display {
+  margin: 15px 0;
+}
+
+.points-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.points-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-right: 5px;
+}
+
+.points-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 15px 0 8px;
+}
+
+.points-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.points-next {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.rank-badge-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  padding: 8px 20px;
+  border-radius: 40px;
+  margin: 10px 0;
+}
+
+.rank-icon {
+  font-size: 20px;
+}
+
+.rank-number {
+  font-size: 24px;
+  font-weight: 800;
+  color: #000;
+}
+
+.rank-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 15px 0 8px;
+}
+
+.rank-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.rank-text {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ==================== إحصائيات إضافية ==================== */
+.extra-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 24px 24px;
+}
+
+.extra-stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.extra-icon {
+  font-size: 32px;
+}
+
+.extra-stat-card div {
+  flex: 1;
+}
+
+.extra-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.extra-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ==================== الأداء ضد الخصوم ==================== */
+.opponents-section {
+  padding: 0 24px 24px;
+}
+
+.opponents-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.opponents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.opponent-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.opponent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.opponent-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.opponent-winrate {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.opponent-winrate.high {
+  background: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+}
+
+.opponent-winrate.medium {
+  background: rgba(245, 197, 24, 0.15);
+  color: #f5c518;
+}
+
+.opponent-winrate.low {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.opponent-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.opponent-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.opponent-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* ==================== الإنجازات ==================== */
+.achievements-section {
+  padding: 0 24px 24px;
+}
+
+.achievements-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.achievement-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s;
+}
+
+.achievement-card.rare {
+  border-color: var(--border-gold);
+  background: linear-gradient(135deg, rgba(245, 197, 24, 0.05), transparent);
+}
+
+.achievement-card:hover {
+  transform: translateX(-4px);
+  border-color: var(--border-gold);
+}
+
+.achievement-icon {
+  font-size: 40px;
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.achievement-info p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.achievement-points {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ==================== آخر المباريات ==================== */
+.recent-matches-section {
+  padding: 0 24px 24px;
+}
+
+.recent-matches-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.matches-table-wrapper {
+  overflow-x: auto;
+}
+
+.matches-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.matches-table th,
+.matches-table td {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.matches-table th {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.matches-table td {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.win-row {
+  background: rgba(46, 204, 113, 0.05);
+}
+
+.loss-row {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.opponent-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.opponent-avatar {
+  font-size: 16px;
+}
+
+.result-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.result-badge.win {
+  background: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+}
+
+.result-badge.loss {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.points-win {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+.points-loss {
+  color: #ef4444;
+}
+
+/* ==================== الأداء الشهري ==================== */
+.monthly-performance-section {
+  padding: 0 24px 32px;
+}
+
+.monthly-performance-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.chart-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.chart-bars {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 250px;
+}
+
+.chart-bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.chart-bar-wrapper {
+  width: 40px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  background: linear-gradient(0deg, var(--gold), var(--gold-dark));
+  border-radius: 20px;
+  transition: height 0.3s;
+}
+
+.chart-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chart-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ==================== القائمة الجانبية ==================== */
+.stats-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100vh;
+  background: rgba(10, 12, 20, 0.98);
+  backdrop-filter: blur(12px);
+  border-left: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transform: translateX(0);
+  transition: transform 0.3s ease-in-out;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.sidebar-logo-icon {
+  font-size: 28px;
+}
+
+.sidebar-logo-text {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar-close-btn {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-close-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--error);
+}
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.sidebar-profile:hover {
+  background: rgba(245, 197, 24, 0.05);
+}
+
+.sidebar-profile-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+}
+
+.sidebar-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar-profile-info {
+  flex: 1;
+}
+
+.sidebar-profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.sidebar-profile-role {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: right;
+  transition: all 0.2s;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.sidebar-nav-item.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #000;
+}
+
+.sidebar-nav-icon {
+  font-size: 20px;
+}
+
+.sidebar-nav-text {
+  flex: 1;
+}
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 16px 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  color: var(--error);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ==================== أزرار الجوال ==================== */
+.mobile-menu-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border: none;
+  border-radius: 50%;
+  color: #000;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 99;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  display: none;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 90px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border: none;
+  border-radius: 50%;
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== شاشة التحميل ==================== */
+.stats-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-bg);
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== استجابة للجوال ==================== */
+@media (max-width: 768px) {
+  .stats-main {
+    margin-right: 0;
+    padding-top: 65px;
+  }
+
+  .stats-header {
+    padding: 10px 16px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .navbar-title {
+    font-size: 14px;
+  }
+
+  .avatar-circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stats-header-section {
+    padding: 16px;
+  }
+
+  .stats-header-section h1 {
+    font-size: 22px;
+  }
+
+  .period-buttons {
+    padding: 12px 16px;
+  }
+
+  .period-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .main-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .advanced-stats {
+    grid-template-columns: 1fr;
+    padding: 0 16px 16px;
+  }
+
+  .extra-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 16px 16px;
+  }
+
+  .opponents-section,
+  .achievements-section,
+  .recent-matches-section,
+  .monthly-performance-section {
+    padding: 0 16px 16px;
+  }
+
+  .opponents-grid,
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-bars {
+    height: 200px;
+  }
+
+  .chart-bar-wrapper {
+    width: 30px;
+    height: 150px;
+  }
+
+  .matches-table th,
+  .matches-table td {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .stats-sidebar {
+    transform: translateX(calc(100% + 10px));
+  }
+
+  .stats-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .back-to-top {
+    bottom: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .extra-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .winrate-circle svg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .points-value {
+    font-size: 28px;
+  }
+
+  .extra-icon {
+    font-size: 28px;
+  }
+
+  .extra-value {
+    font-size: 18px;
+  }
+
+  .matches-table {
+    font-size: 11px;
+  }
+
+  .opponent-cell {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .stats-main {
+    margin-right: 260px;
+  }
+
+  .stats-sidebar {
+    width: 260px;
+  }
+
+  .advanced-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

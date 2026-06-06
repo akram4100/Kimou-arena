@@ -1,0 +1,987 @@
+/* src/styles/AvatarSetup.css */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #f5c518;
+  --gold-dark: #c9960c;
+  --gold-glow: rgba(245, 197, 24, 0.15);
+  --card-bg: rgba(15, 20, 35, 0.95);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(245, 197, 24, 0.25);
+  --text: #ffffff;
+  --text-muted: #8a8faa;
+  --error: #e14444;
+  --success: #10b981;
+  --success-dark: #059669;
+}
+
+/* ==================== الأساسيات ==================== */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  background: #0a0c14;
+}
+
+/* إخفاء السكرول بار */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================== ملء الشاشة ==================== */
+.avatar-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.avatar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75));
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ==================== البطاقة ==================== */
+.avatar-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== صورة الغلاف ==================== */
+.cover-section {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  position: relative;
+}
+
+.cover-container {
+  width: 100%;
+  height: 100%;
+}
+
+.cover-preview {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.cover-preview:hover img {
+  transform: scale(1.02);
+}
+
+.cover-upload {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cover-upload:hover {
+  background: rgba(245, 197, 24, 0.15);
+}
+
+.cover-icon {
+  font-size: 36px;
+}
+
+.cover-upload span:not(.cover-icon) {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.cover-upload small {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.cover-spinner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-remove {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 2;
+}
+
+.cover-remove:hover {
+  background: var(--error);
+  transform: scale(1.02);
+}
+
+/* ==================== صورة الأفتار ==================== */
+.avatar-section {
+  display: flex;
+  justify-content: center;
+  margin-top: -50px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 3;
+}
+
+.avatar-container {
+  position: relative;
+}
+
+.avatar-preview {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--gold);
+  background: var(--card-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.avatar-preview:hover {
+  transform: scale(1.02);
+}
+
+.avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-upload {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.avatar-upload:hover {
+  border-color: var(--gold);
+  background: rgba(245, 197, 24, 0.1);
+  transform: scale(1.02);
+}
+
+.avatar-icon {
+  font-size: 28px;
+}
+
+.avatar-upload span:not(.avatar-icon) {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.avatar-upload small {
+  font-size: 8px;
+  color: #f97316;
+}
+
+.avatar-spinner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.avatar-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-remove:hover {
+  background: var(--error);
+  transform: scale(1.05);
+}
+
+/* ==================== معلومات المستخدم ==================== */
+.info-section {
+  padding: 0 24px 28px;
+}
+
+.welcome-text {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.welcome-text h2 {
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.welcome-text p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* الحقول */
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.field label span {
+  color: #f97316;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 13px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(245, 197, 24, 0.05);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.1);
+}
+
+.field-hint {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.warning {
+  color: #f97316;
+}
+
+/* صف العمر والدولة */
+.row {
+  display: flex;
+  gap: 14px;
+}
+
+.half {
+  flex: 1;
+}
+
+/* أزرار المستوى */
+.level-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.level-btn {
+  flex: 1;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.level-btn:hover {
+  background: rgba(245, 197, 24, 0.1);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.level-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border: none;
+  color: #000;
+  font-weight: 600;
+}
+
+/* السيرة الذاتية */
+.random-bio {
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: rgba(245, 197, 24, 0.1);
+  border: 1px solid var(--border-gold);
+  border-radius: 25px;
+  color: var(--gold);
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.random-bio:hover {
+  background: rgba(245, 197, 24, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ==================== زر الإكمال المحسن ==================== */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--success), var(--success-dark));
+  border: none;
+  border-radius: 40px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* رسالة الخطأ */
+.error-banner {
+  background: rgba(225, 68, 68, 0.15);
+  border: 1px solid var(--error);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--error);
+  font-size: 12px;
+  animation: shake 0.3s ease;
+}
+
+.error-banner button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 16px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.error-banner button:hover {
+  background: rgba(225, 68, 68, 0.2);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* سبينر صغير */
+.spin {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== سطح المكتب - ملء الشاشة وتكبير ==================== */
+@media (min-width: 1024px) {
+  .avatar-overlay {
+    padding: 40px;
+  }
+
+  .avatar-card {
+    max-width: 680px;
+    border-radius: 40px;
+  }
+
+  .cover-section {
+    height: 220px;
+  }
+
+  .avatar-section {
+    margin-top: -65px;
+  }
+
+  .avatar-preview,
+  .avatar-upload {
+    width: 130px;
+    height: 130px;
+  }
+
+  .avatar-icon {
+    font-size: 38px;
+  }
+
+  .avatar-upload span:not(.avatar-icon) {
+    font-size: 12px;
+  }
+
+  .info-section {
+    padding: 0 32px 36px;
+  }
+
+  .welcome-text h2 {
+    font-size: 28px;
+  }
+
+  .welcome-text p {
+    font-size: 15px;
+  }
+
+  .field label {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    padding: 14px 16px;
+    font-size: 15px;
+    border-radius: 16px;
+  }
+
+  .level-btn {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .submit-btn {
+    padding: 16px;
+    font-size: 17px;
+    border-radius: 50px;
+    margin-top: 24px;
+  }
+
+  .random-bio {
+    padding: 7px 16px;
+    font-size: 11px;
+  }
+
+  .field-hint {
+    font-size: 11px;
+  }
+}
+
+/* ==================== تحسينات الجوال ==================== */
+@media (max-width: 767px) {
+  .avatar-overlay {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .avatar-card {
+    border-radius: 28px;
+  }
+
+  .cover-section {
+    height: 140px;
+  }
+
+  .avatar-section {
+    margin-top: -45px;
+  }
+
+  .avatar-preview,
+  .avatar-upload {
+    width: 85px;
+    height: 85px;
+  }
+
+  .avatar-icon {
+    font-size: 24px;
+  }
+
+  .avatar-upload span:not(.avatar-icon) {
+    font-size: 9px;
+  }
+
+  .avatar-remove {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
+  .info-section {
+    padding: 0 18px 22px;
+  }
+
+  .welcome-text {
+    margin-bottom: 20px;
+  }
+
+  .welcome-text h2 {
+    font-size: 20px;
+  }
+
+  .welcome-text p {
+    font-size: 12px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .level-buttons {
+    flex-wrap: wrap;
+  }
+
+  .level-btn {
+    min-width: 70px;
+    padding: 7px;
+    font-size: 10px;
+  }
+
+  .submit-btn {
+    padding: 12px;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .cover-upload span:not(.cover-icon) {
+    font-size: 11px;
+  }
+
+  .cover-icon {
+    font-size: 28px;
+  }
+
+  .cover-remove {
+    padding: 4px 10px;
+    font-size: 9px;
+  }
+}
+
+/* ==================== جوال صغير جداً ==================== */
+@media (max-width: 380px) {
+  .avatar-card {
+    border-radius: 24px;
+  }
+
+  .cover-section {
+    height: 120px;
+  }
+
+  .avatar-section {
+    margin-top: -40px;
+  }
+
+  .avatar-preview,
+  .avatar-upload {
+    width: 75px;
+    height: 75px;
+  }
+
+  .info-section {
+    padding: 0 14px 18px;
+  }
+
+  .welcome-text h2 {
+    font-size: 18px;
+  }
+
+  .level-btn {
+    min-width: 60px;
+    padding: 6px;
+    font-size: 9px;
+  }
+
+  .submit-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* ==================== تحسينات اللمس للجوال ==================== */
+@media (max-width: 768px) {
+  button,
+  .cover-upload,
+  .avatar-upload,
+  .level-btn,
+  .random-bio,
+  .submit-btn {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:active,
+  .cover-upload:active,
+  .avatar-upload:active,
+  .level-btn:active,
+  .submit-btn:active {
+    transform: scale(0.97);
+    transition: transform 0.05s ease;
+  }
+
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ==================== دعم الشاشات ذات النوتش ==================== */
+@supports (padding: max(0px)) {
+  .avatar-overlay {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+/* ==================== زر الإكمال الذهبي (متناسق مع Login) ==================== */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border: none;
+  border-radius: 14px;
+  color: #000;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(245, 197, 24, 0.2);
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: scale(0.98);
+  opacity: 0.9;
+  box-shadow: 0 6px 20px rgba(245, 197, 24, 0.3);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* للجوال */
+@media (max-width: 768px) {
+  .submit-btn {
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+}
+
+/* لسطح المكتب */
+@media (min-width: 1024px) {
+  .submit-btn {
+    padding: 16px;
+    font-size: 17px;
+    border-radius: 14px;
+    margin-top: 24px;
+  }
+}
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.submit-btn:active::after {
+  width: 200px;
+  height: 200px;
+}
+/* في AvatarSetup.css */
+.avatar-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75));
+  backdrop-filter: blur(4px);
+  color: white;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(245, 197, 24, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+/* ==================== تحسين القائمة المنسدلة للدول ==================== */
+
+/* تنسيق الـ select نفسه */
+.field select {
+  background: rgba(20, 25, 45, 0.95);
+  color: #ffffff;
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5c518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+}
+
+/* تنسيق الخيارات داخل القائمة */
+.field select option {
+  background: #1a1f2e;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* عند التمرير على الخيارات (لمتصفحات Webkit) */
+.field select option:hover {
+  background: #8B5CF6;
+  color: white;
+}
+
+/* تنسيق القائمة المنسدلة عند الفتح (Chrome, Edge) */
+.field select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.2);
+}
+
+/* تحسين عرض القائمة المنسدلة على سطح المكتب */
+@media (min-width: 1024px) {
+  .field select {
+    padding: 14px 18px;
+    font-size: 15px;
+    background-size: 18px;
+  }
+  
+  .field select option {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* تنسيق القائمة المنسدلة على الجوال */
+@media (max-width: 768px) {
+  .field select {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+}
+/* رسالة التوجيه */
+.redirect-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  animation: slideDown 0.3s ease;
+}
+
+.toast-content {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.toast-icon {
+  font-size: 20px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

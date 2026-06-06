@@ -1,0 +1,67 @@
+/* Navbar styles – consistent with other pages */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 60px;
+  background: rgba(10, 12, 20, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Visibility toggles */
+.navbar-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+.navbar-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* Content wrapper */
+.navbar-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Title */
+.navbar-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Optional button (if added later) */
+.navbar-toggle {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.navbar-toggle:hover {
+  color: var(--gold);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    height: 50px;
+    padding: 0 16px;
+  }
+  .navbar-title {
+    font-size: 16px;
+  }
+}

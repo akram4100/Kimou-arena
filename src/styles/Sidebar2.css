@@ -1,0 +1,39 @@
+/* Sidebar styles - consistent with other pages */
+.navbar-sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: rgba(10, 12, 20, 0.95);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  z-index: 99;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-sidebar-hidden {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.navbar-sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.sidebar-item {
+  padding: 12px 0;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sidebar-item:hover {
+  color: var(--gold);
+}
